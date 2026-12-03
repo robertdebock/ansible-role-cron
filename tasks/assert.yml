@@ -48,6 +48,19 @@
   when:
     - cron_jobs is defined
 
+- name: assert | Test item.cron_file
+  ansible.builtin.assert:
+    that:
+      - item.cron_file is string
+      - item.cron_file | length > 0
+    quiet: true
+  loop: "{{ cron_jobs }}"
+  loop_control:
+    label: "{{ item.name }}"
+  when:
+    - cron_jobs is defined
+    - item.cron_file is defined
+
 - name: assert | Test item.minute
   ansible.builtin.assert:
     that:

@@ -3,3 +3,27 @@
   hosts: all
   become: true
   gather_facts: true
+
+  tasks:
+    - name: Check if the cron_file exists
+      ansible.builtin.stat:
+        path: /etc/cron.d/my_cron_file
+      register: cron_verify_cron_file
+
+    - name: Check if the job is in the cron_file
+      ansible.builtin.assert:
+        that:
+          - cron_verify_cron_file.stat.exists
+        quiet: true
+
+    - name: Read the cron_file
+      ansible.builtin.slurp:
+        src: /etc/cron.d/my_cron_file
+      register: cron_verify_content
+
+    - name: Check the content of the cron_file
+      ansible.builtin.assert:
+        that:
+          - "'my_cron_file_job' in (cron_verify_content.content | b64decode)"
+          - "'ls -l /' in (cron_verify_content.content | b64decode)"
+        quiet: true
