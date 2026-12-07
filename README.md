@@ -31,6 +31,12 @@ This example is taken from [`molecule/default/converge.yml`](https://github.com/
           job: "ls -l"
           # For a specific user
           user: root
+        - name: my_cron_file_job
+          # Write this job to /etc/cron.d/my_cron_file instead of a user crontab.
+          minute: "*/15"
+          job: "ls -l /"
+          user: root
+          cron_file: my_cron_file
 ```
 
 The machine needs to be prepared. In CI this is done using [`molecule/default/prepare.yml`](https://github.com/robertdebock/ansible-role-cron/blob/master/molecule/default/prepare.yml):
